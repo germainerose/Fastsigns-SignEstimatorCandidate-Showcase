@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate Showcase | Sagan</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --glacier: #093a3e;
+    --dark-glacier: #06282b;
+    --sagan-blue: #2197ff;
+    --mint: #5ce3b0;
+    --dandelion: #f5b801;
+    --ruby: #ff7455;
+    --concord: #796aff;
+
+    --bg: #f5f3f0;
+    --surface: #ffffff;
+    --surface2: #ede9e5;
+    --border: #dbd7d1;
+    --border2: #cac1b4;
+    --text: #093a3e;
+    --text2: #45605f;
+    --text3: #9e988f;
+    --radius: 14px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+
+  /* Nav */
+  .nav {
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+  .nav-logo-icon { width: 30px; height: 30px; object-fit: contain; }
+  .nav-logo-text { height: 22px; object-fit: contain; }
+
+  /* Hero */
+  .hero { padding: 4rem 0 3.5rem; border-bottom: 1px solid var(--border); text-align: center; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sagan-blue);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 600;
+    color: var(--glacier);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--text3); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text2);
+    max-width: 680px;
+    line-height: 1.7;
+    margin: 0 auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-note {
+    margin: 2.25rem auto 0;
+    max-width: 640px;
+    background: rgba(33,151,255,0.06);
+    border: 1px solid rgba(33,151,255,0.15);
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+  .hero-note strong { color: var(--glacier); font-weight: 600; }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--glacier);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* Country group */
+  .country-group { padding: 3.5rem 0 0; }
+
+  .country-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .country-flag {
+    width: 38px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(9,58,62,0.15);
+  }
+
+  .country-name {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--glacier);
+    letter-spacing: -0.01em;
+  }
+
+  .country-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text3);
+    background: var(--surface2);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* Card grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* When a country has only one candidate, center it */
+  .card-grid.single {
+    grid-template-columns: minmax(0, 600px);
+    justify-content: center;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .card:hover {
+    box-shadow: 0 12px 32px rgba(9,58,62,0.08);
+    transform: translateY(-3px);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .card-name {
+    font-family: 'Fraunces', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--glacier);
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+  }
+
+  .card-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sagan-blue);
+    letter-spacing: 0.01em;
+  }
+
+  .score-block {
+    display: flex;
+    gap: 1.25rem;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .score-item { }
+  .score-num {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--glacier);
+    line-height: 1;
+  }
+  .score-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 0.3rem;
+  }
+
+  .card-summary {
+    font-size: 14.5px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 1rem;
+    background: var(--bg);
+    border-radius: 10px;
+  }
+
+  .meta-cell { }
+  .meta-cell-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.25rem;
+  }
+  .meta-cell-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .meta-cell-value.target { color: var(--glacier); }
+
+  .tools-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+  .tool-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text2);
+  }
+
+  .rampup {
+    font-size: 12.5px;
+    color: var(--text3);
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .rampup strong { color: var(--text2); font-weight: 600; font-style: normal; }
+
+  .card-links {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0.6rem 1.15rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.18s;
+  }
+
+  .link-video {
+    background: var(--sagan-blue);
+    color: #fff;
+  }
+  .link-video:hover { background: #1683e8; transform: translateY(-1px); }
+
+  .link-resume {
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .link-resume:hover { background: var(--glacier); color: #fff; }
+
+  .link-disabled {
+    background: var(--surface2);
+    color: var(--text3);
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .link-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* Summary */
+  .summary-section { padding: 4rem 0 2rem; text-align: center; }
+
+  .summary-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--glacier);
+    margin-bottom: 1.5rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0.9rem 1.15rem;
+    white-space: nowrap;
+  }
+  td {
+    padding: 0.95rem 1.15rem;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--glacier); font-weight: 600; }
+  td:nth-child(2) { color: var(--text); font-weight: 500; }
+
+  .fit-yes {
+    display: inline-block;
+    background: rgba(92,227,176,0.18);
+    color: #0a7a55;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .fit-maybe {
+    display: inline-block;
+    background: rgba(245,184,1,0.15);
+    color: #8a6500;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .closing {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .closing-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sagan-blue);
+    margin-bottom: 0.85rem;
+  }
+  .closing p {
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.55;
+    max-width: 760px;
+    font-style: italic;
+    margin: 0 auto;
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .footer-logo { height: 15px; object-fit: contain; opacity: 0.45; }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 0 1.25rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 0 2rem; }
+    .hero-stats { gap: 2rem; }
+    .card-head { flex-direction: column; }
+    .score-block { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="nav">
+    <img class="nav-logo-icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEyMiIgaGVpZ2h0PSIxMjIiIHZpZXdCb3g9IjAgMCAxMjIgMTIyIiBmaWxsPSJub25lIj4KPGVsbGlwc2UgY3g9IjQzLjU2NTkiIGN5PSI0My41NjYiIHJ4PSI0My41NjU5IiByeT0iNDMuNTY2IiB0cmFuc2Zvcm09Im1hdHJpeCgwLjg2NjAyNCAtMC41MDAwMDMgMC40OTk5OTcgMC44NjYwMjcgMS40OTAyMyA0NS4wNTY2KSIgZmlsbD0iIzIxOTdGRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI1LjI0MzggMjIuODk0M0M3LjkyMTQ2IDM5LjEyMDQgMy4zNzcyNSA2NS42ODY4IDE1Ljc1NTUgODcuMTI2N0MzMC4wMDM0IDExMS44MDUgNjEuMzQyNiAxMjAuNDYxIDg2LjE4ODEgMTA2Ljc3N0w5MS4zNjI5IDExMy45QzYyLjIxMDggMTMwLjYzNCAyNC45OTc5IDEyMC42MjYgOC4xODEyNiA5MS40OTg4Qy02LjQ1OTYxIDY2LjEzOTMgLTAuODE5ODY4IDM0LjYzNjEgMjAuMDY4IDE1Ljc3MDNMMjUuMjQzOCAyMi44OTQzWk0zMC41MDY1IDguMTgxNDJDNTkuNjc4NSAtOC42NjEgOTYuOTgwNCAxLjMzNDQ4IDExMy44MjMgMzAuNTA2NkMxMjguOTQ5IDU2LjcwNTQgMTIyLjQyOCA4OS40NjAzIDk5LjgxMjEgMTA4LjA2NUw5NC42NTk4IDEwMC45NzRDMTEzLjY5OSA4NC45ODAxIDExOS4xMTQgNTcuMTYxOCAxMDYuMjUgMzQuODc5N0M5MS44MjIxIDkuODkwMjIgNTkuODY3OCAxLjMyNzk3IDM0Ljg3ODUgMTUuNzU1NkMzNC4zNzY0IDE2LjA0NTUgMzMuODgxIDE2LjM0MjQgMzMuMzkyMiAxNi42NDYzTDI4LjI0MDggOS41NTU0NEMyOC45ODI3IDkuMDgzODEgMjkuNzM3OSA4LjYyNTE3IDMwLjUwNjUgOC4xODE0MloiIGZpbGw9IiMwOTNBM0UiLz4KPC9zdmc+" alt="Sagan icon">
+    <img class="nav-logo-text" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjIxNCIgaGVpZ2h0PSI2OSIgdmlld0JveD0iMCAwIDIxNCA2OSIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yMy40MjA4IDU0LjEwNDlDOS43ODMzNSA1NC4xMDQ5IDAuNjY3MDM4IDQ3LjI4NjIgLTkuMjkxMThlLTA2IDM2Ljk4NEg5LjExNjNDOS45MzE1OCA0Mi42MTY5IDE1LjExOTcgNDYuMTc0NSAyMy40MjA4IDQ2LjE3NDVDMzAuMTY1MyA0Ni4xNzQ1IDMzLjcyMjkgNDMuNTgwNCAzMy43MjI5IDM5LjIwNzVDMzMuNzIyOSAzNS4xMzExIDMwLjUzNTkgMzMuNTAwNiAyNS40OTYgMzEuOTQ0MUwxNy4wNDY3IDI5LjQyNDJDMTAuOTY5MiAyNy41NzEzIDEuNDgyMzIgMjQuOTAzMSAxLjQ4MjMyIDE0Ljc0OTFDMS40ODIzMiA2LjIyNTc1IDguNTIzMzcgLTEuNjUxMmUtMDUgMjAuMDExNCAtMS42NTEyZS0wNUMzMi41MzcxIC0xLjY1MTJlLTA1IDQwLjU0MTYgNi43NDQ1NyA0MS4yMDg3IDE3LjcxMzhIMzIuMTY2NUMzMS43OTU5IDExLjg1ODYgMjcuNDk3MiA3LjkzMDQzIDE5LjcxNDkgNy45MzA0M0MxNC4wMDggNy45MzA0MyAxMC4zMDIyIDEwLjMwMjIgMTAuMzAyMiAxNC4zMDQ0QzEwLjMwMjIgMTguODI1NSAxNC44MjMzIDE5LjkzNzMgMTkuODYzMiAyMS41Njc4TDI3LjcxOTUgMjQuMDEzN0MzNS4wNTcgMjYuMzExMyA0Mi43NjUxIDI4Ljk3OTUgNDIuNzY1MSAzOC43NjI4QzQyLjc2NTEgNDguMTc1NiAzNS4yNzk0IDU0LjEwNDkgMjMuNDIwOCA1NC4xMDQ5Wk02MS42MTI3IDUzLjgwODRDNTIuNTcwNSA1My44MDg0IDQ2LjY0MTIgNDkuNDM1NiA0Ni43MTUzIDQyLjA5ODFDNDYuNzg5NCAzMi45MDc2IDU1LjkwNTcgMzAuOTgwNiA2My41Mzk3IDMwLjA5MTJDNjkuNDY5IDI5LjQyNDIgNzMuODQxOSAyOS4yMDE4IDczLjkxNiAyNi4wODg5QzczLjg0MTkgMjIuMjM0OSA3MC44NzcyIDE5LjcxNDkgNjUuODM3MyAxOS43MTQ5QzYwLjY0OTIgMTkuNzE0OSA1Ni45NDMzIDIyLjUzMTQgNTYuNDI0NSAyNi42MDc3SDQ3LjYwNDdDNDguNDIgMTguMzA2NyA1NS44MzE2IDEyLjUyNTYgNjUuOTg1NSAxMi41MjU2Qzc2LjU4NDIgMTIuNTI1NiA4Mi40Mzk0IDE4LjMwNjcgODIuNDM5NCAyNi42ODE5VjQ0LjQ2OThDODIuNDM5NCA0NS41ODE1IDgzLjAzMjMgNDYuMTc0NSA4NC4zNjY0IDQ2LjE3NDVIODYuNTE1OFY1Mi45OTMySDgyLjM2NTJDNzguMzYzIDUyLjk5MzIgNzUuOTE3MSA1MS4zNjI2IDc1LjI1MDEgNDguMzk4Qzc1LjEwMTggNDguMDI3NCA3NC45NTM2IDQ3LjUwODYgNzQuODc5NSA0Ny4wNjM5QzcyLjU4MTkgNTEuMjg4NSA2OC4yODMxIDUzLjgwODQgNjEuNjEyNyA1My44MDg0Wk02My4zOTE1IDQ2LjkxNTZDNjkuMzk0OSA0Ni45MTU2IDczLjkxNiA0My41MDYzIDczLjkxNiAzOC4yNDRWMzIuNzU5NEM3Mi40MzM3IDM1LjA1NyA2OC42NTM3IDM1LjU3NTggNjQuNTAzMiAzNi4wOTQ2QzU5LjYxMTUgMzYuNjg3NiA1NS41MzUxIDM3LjM1NDYgNTUuNTM1MSA0MS41MDUxQzU1LjUzNTEgNDQuOTE0NSA1OC4yNzc0IDQ2LjkxNTYgNjMuMzkxNSA0Ni45MTU2Wk0xMDkuMTExIDY5LjAwMjNDOTguMTQyMiA2OS4wMDIzIDkwLjU4MjMgNjMuNjY1OSA5MC41ODIzIDU1LjIxNjdIOTkuMzI4Qzk5LjMyOCA1OC45MjI1IDEwMy4yNTYgNjEuODg3MSAxMDkuMTExIDYxLjg4NzFDMTE2LjA3OCA2MS44ODcxIDExOS43MSA1Ny43MzY2IDExOS43MSA1MS44MDczVjQ2LjI0ODZDMTE3LjE5IDUwLjAyODUgMTEyLjgxNyA1Mi40MDAyIDEwNy4xODQgNTIuNDAwMkM5Ni42NTk4IDUyLjQwMDIgODkuMSA0NC4yNDc0IDg5LjEgMzIuNTM3MUM4OS4xIDIwLjc1MjYgOTYuNjU5OCAxMi41MjU2IDEwNy4xMSAxMi41MjU2QzExMy4yNjIgMTIuNTI1NiAxMTguMjI4IDE1LjQxNjIgMTIwLjY3NCAxOS43ODlMMTIxLjQxNSAxMy43MTE1SDEyOC4zODJWNTEuODA3M0MxMjguMzgyIDYyLjE4MzYgMTIxLjA0NCA2OS4wMDIzIDEwOS4xMTEgNjkuMDAyM1pNMTA4Ljg4OSA0NS4wNjI3QzExNS4yNjMgNDUuMDYyNyAxMTkuNzEgMzkuODc0NiAxMTkuNzEgMzIuNDYyOUMxMTkuNzEgMjUuMDUxMyAxMTUuMjYzIDE5LjkzNzMgMTA4Ljg4OSAxOS45MzczQzEwMi41MTUgMTkuOTM3MyA5OC4xNDIyIDI1LjA1MTMgOTguMTQyMiAzMi41MzcxQzk4LjE0MjIgMzkuOTQ4NyAxMDIuNTE1IDQ1LjA2MjcgMTA4Ljg4OSA0NS4wNjI3Wk0xNDkuMDY3IDUzLjgwODRDMTQwLjAyNSA1My44MDg0IDEzNC4wOTYgNDkuNDM1NiAxMzQuMTcgNDIuMDk4MUMxMzQuMjQ0IDMyLjkwNzYgMTQzLjM2IDMwLjk4MDYgMTUwLjk5NCAzMC4wOTEyQzE1Ni45MjMgMjkuNDI0MiAxNjEuMjk2IDI5LjIwMTggMTYxLjM3IDI2LjA4ODlDMTYxLjI5NiAyMi4yMzQ5IDE1OC4zMzIgMTkuNzE0OSAxNTMuMjkyIDE5LjcxNDlDMTQ4LjEwNCAxOS43MTQ5IDE0NC4zOTggMjIuNTMxNCAxNDMuODc5IDI2LjYwNzdIMTM1LjA1OUMxMzUuODc0IDE4LjMwNjcgMTQzLjI4NiAxMi41MjU2IDE1My40NCAxMi41MjU2QzE2NC4wMzkgMTIuNTI1NiAxNjkuODk0IDE4LjMwNjcgMTY5Ljg5NCAyNi42ODE5VjQ0LjQ2OThDMTY5Ljg5NCA0NS41ODE1IDE3MC40ODcgNDYuMTc0NSAxNzEuODIxIDQ2LjE3NDVIMTczLjk3VjUyLjk5MzJIMTY5LjgyQzE2NS44MTcgNTIuOTkzMiAxNjMuMzcxIDUxLjM2MjYgMTYyLjcwNCA0OC4zOThDMTYyLjU1NiA0OC4wMjc0IDE2Mi40MDggNDcuNTA4NiAxNjIuMzM0IDQ3LjA2MzlDMTYwLjAzNiA1MS4yODg1IDE1NS43MzggNTMuODA4NCAxNDkuMDY3IDUzLjgwODRaTTE1MC44NDYgNDYuOTE1NkMxNTYuODQ5IDQ2LjkxNTYgMTYxLjM3IDQzLjUwNjMgMTYxLjM3IDM4LjI0NFYzMi43NTk0QzE1OS44ODggMzUuMDU3IDE1Ni4xMDggMzUuNTc1OCAxNTEuOTU4IDM2LjA5NDZDMTQ3LjA2NiAzNi42ODc2IDE0Mi45OSAzNy4zNTQ2IDE0Mi45OSA0MS41MDUxQzE0Mi45OSA0NC45MTQ1IDE0NS43MzIgNDYuOTE1NiAxNTAuODQ2IDQ2LjkxNTZaTTE4Ny4zNzUgNTIuOTkzMkgxNzguNjNWMTMuNzExNUgxODUuNjcxTDE4Ni40MTIgMTkuNDkyNkMxODguODU4IDE1LjQxNjIgMTkzLjgyMyAxMi41MjU2IDE5OS42NzkgMTIuNTI1NkMyMDguMDU0IDEyLjUyNTYgMjEzLjUzOCAxOC4xNTg1IDIxMy41MzggMjYuOTc4M1Y1Mi45OTMySDIwNC43OTNWMjcuNDIzQzIwNC43OTMgMjMuMDUwMiAyMDEuOTAyIDIwLjE1OTYgMTk3LjAxIDIwLjE1OTZDMTkxLjMwNCAyMC4xNTk2IDE4Ny40NDkgMjQuMDg3OCAxODcuMzc1IDI5LjIwMThWNTIuOTkzMloiIGZpbGw9IiMwOTNBM0UiLz4KPC9zdmc+" alt="Sagan">
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="hero-eyebrow">Signage Estimator Role</p>
+    <h1>Candidate <em>Showcase</em></h1>
+    <p class="hero-sub">None of these candidates have direct signage industry experience.<br>All have strong construction estimation fundamentals with transferable skills to signage.<br>The main ramp-up needed is signage-specific materials and processes, which is trainable. Estimation skills, tools, workflows, and US remote experience are already proven.</p>
+    <div class="hero-stats">
+      <div><div class="stat-num">6</div><div class="stat-label">Candidates</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Countries</div></div>
+      <div><div class="stat-num">5–13</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">LATAM</div><div class="stat-label">Talent Pool</div></div>
+    </div>
+    <p class="hero-note"><strong>Please note:</strong> These are sample profiles meant to show the kind of talent we have. If anyone stands out to you, just know we are still confirming their availability. We wanted to give you a feel for the candidates in our pipeline.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- NICARAGUA -->
+  <div class="country-group">
+    <div class="country-header">
+      <img class="country-flag" src="https://flagcdn.com/w80/ni.png" alt="Nicaragua">
+      <span class="country-name">Nicaragua</span>
+      <span class="country-count">1 candidate</span>
+    </div>
+    <div class="card-grid single">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Geordy Soto</p>
+            <p class="card-role">Sign Estimator · 5+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">Strong</div><div class="score-lbl">Tools Match</div></div>
+          </div>
+        </div>
+        <p class="card-summary">The closest to a sign estimator in this pool. The only candidate who has actually estimated signage — a signs and striping takeoff for a parking project, including measuring, costing sign elements, and reading construction drawings. Tool stack is the strongest of any candidate. Has done client-facing sales support and previously worked at Builders First Source doing PlanSwift takeoffs and responding to RFQs.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Current</div><div class="meta-cell-value">$1,000 / mo</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Target</div><div class="meta-cell-value target">$1,200 / mo</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">PlanSwift</span><span class="tool-tag">Bluebeam</span><span class="tool-tag">Stack</span><span class="tool-tag">ConstructConnect</span><span class="tool-tag">BuildingConnected</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific materials (channel letters, vinyl, LED modules, fabrication processes), CoreBridge.</p>
+        <div class="card-links">
+          <a class="link-btn link-video" href="https://candidate-video.com/uploads/0b2126e6-749a-4140-816b-948c1eed6e7f" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video Intro</a>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-hNRbLnheHGus/db117b6b-4dbf-4036-8dc2-c4a9526c96dd-kd7Nm4B8LpwqKFiALRG4goyXVIBV3nxPuGBmIwhTXeW6knGpUKfuQUwAaEYkm8hWRzT9HKGXKTdhU7a2AKs5OXgsEZEzaim8KjE/Gsoto_CV_2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEXICO -->
+  <div class="country-group">
+    <div class="country-header">
+      <img class="country-flag" src="https://flagcdn.com/w80/mx.png" alt="Mexico">
+      <span class="country-name">México</span>
+      <span class="country-count">3 candidates</span>
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Divya De La Rosa</p>
+            <p class="card-role">Senior Estimator · 10+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">Senior</div><div class="score-lbl">Level</div></div>
+          </div>
+        </div>
+        <p class="card-summary">Most senior estimator in the pool. Spent nearly 4 years as a Civil Estimator at Kiewit Infrastructure Engineering and led a quantities takeoff team. Proposed value engineering alternatives that reduced budgets and accelerated timelines. Has signage-adjacent experience producing CAD drawings with signage layouts and striping at Grupo Mexico. Fluent English, worked across US, Canada, and Mexico. Seniority may be above typical sign estimator level but means fast ramp-up and room to grow.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Current</div><div class="meta-cell-value">$3,000 / mo</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Target</div><div class="meta-cell-value target">$4,000 / mo</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">Bluebeam</span><span class="tool-tag">ConstructConnect</span><span class="tool-tag">Civil 3D</span><span class="tool-tag">AutoCAD</span><span class="tool-tag">Revit</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific materials and fabrication processes, CoreBridge.</p>
+        <div class="card-links">
+          <a class="link-btn link-video" href="https://candidate-video.com/uploads/a6b6c3ea-dc01-4fa1-97b4-3e0e28759a73" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video Intro</a>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-n2UgWbnbTius/a3b390d1-79e4-407d-b41f-806546f32178-xVmBxSkme66ktt7wmmy2W7pdhdE0LxKLVfrljU6yH7E026yZmIgdx1AuMEshMlljhxpnYdadwqNQWHLhoQF886og2c5EmOa9dzs/DivyaDelarosa--Resume.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Estefania Pena Luna</p>
+            <p class="card-role">Senior Estimator · 5+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">150+</div><div class="score-lbl">US Projects</div></div>
+          </div>
+        </div>
+        <p class="card-summary">Most relevant from a materials standpoint. Senior Estimator for Southeast Architectural Cast Stone (Atlanta) and Leija Construction Group. Her cast stone and masonry experience is directly adjacent to signage — architectural cast stone, precast concrete, and masonry are materials used in monument signs, building-mounted signage structures, and sign bases. Estimation logic mirrors signs exactly. Architecture degree gives her an edge in reading architectural drawings specified within architectural plan sets.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Projects</div><div class="meta-cell-value">150+ US</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Range</div><div class="meta-cell-value">$500K–$10M</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">Bluebeam</span><span class="tool-tag">PlanSwift</span><span class="tool-tag">AutoCAD</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific product types (channel letters, vinyl, electrical signs), CoreBridge.</p>
+        <div class="card-links">
+          <span class="link-btn link-disabled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video pending</span>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-n2UgWbnbTius/a2c9ed8a-5dd8-4f15-a459-017a37242b11-xGVDfsQR0aOxCb97sKY4M1LiUxfAdzZbGdoDmhJYLeziiUQpZCJ253BmzImoIaw7Mc2DM4BOxQyhNYQJpWgdeaNkaqYooPhFtlH/CV---EstefanAa_ENG.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Alheli Huerta</p>
+            <p class="card-role">Senior Estimator · 5+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">$1M+</div><div class="score-lbl">Recovered</div></div>
+          </div>
+        </div>
+        <p class="card-summary">Not just an estimator — a revenue protector. Identified scope gaps worth $300K in potential change orders and achieved 8–12% cost savings through supplier negotiations. Supported resolution of legal disputes recovering over $1M. Promoted four times at a single company. Manages a team of 15. Knows both Bluebeam Revu and Procore — two tools in the JD's preferred qualifications. Bilingual, advanced English.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Current</div><div class="meta-cell-value">$2,200 / mo</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Target</div><div class="meta-cell-value target">$2,500 / mo</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">Bluebeam Revu</span><span class="tool-tag">Procore</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific materials and processes, PlanSwift, CoreBridge.</p>
+        <div class="card-links">
+          <a class="link-btn link-video" href="https://candidate-video.com/uploads/72b3155d-822b-4532-ae2c-7987a63c4756" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video Intro</a>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-pMs2fHBf1rus/23ce797d-d84c-4565-9b12-ebd9a6c84581-vRbqIlDbUhrCosAP1OnUTd3IMbx4epjXaxihKwdNxGSCrHfDVjC320YRfxFAKbbBIMgpWNqGfBTsGQdpUqxt9a8iYvY6jNjche6/Resume-AlhelA-Huerta.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COLOMBIA -->
+  <div class="country-group">
+    <div class="country-header">
+      <img class="country-flag" src="https://flagcdn.com/w80/co.png" alt="Colombia">
+      <span class="country-name">Colombia</span>
+      <span class="country-count">2 candidates</span>
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Lucia Bohorquez</p>
+            <p class="card-role">Pricing & Bid Estimator · 10+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">Procore</div><div class="score-lbl">JD Pref Match</div></div>
+          </div>
+        </div>
+        <p class="card-summary">The only candidate who knows Procore, listed as a preferred qualification in the JD. Currently a Pricing and Bid Estimator for a US-based NYC company, doing detailed takeoffs, preparing bid proposals aligned with CSI codes, and participating in scope review meetings with sales. Her bid process mirrors a sign estimator's exact workflow. Note: English is B2 level — functional but should be tested further for a client-facing role.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Current</div><div class="meta-cell-value">$2,800–$3,200 / mo</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Target</div><div class="meta-cell-value target">$4,000–$4,500 / mo</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">Bluebeam</span><span class="tool-tag">Edge</span><span class="tool-tag">Revit</span><span class="tool-tag">AutoCAD</span><span class="tool-tag">Procore</span><span class="tool-tag">Salesforce</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific materials, CoreBridge.</p>
+        <div class="card-links">
+          <a class="link-btn link-video" href="https://drive.google.com/file/d/1UGIDnCbOxg-JE0AURulXFITD29wNK4td/view" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video Intro</a>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-iDCJW6xLJ7us/fd9a8a35-567f-4c6f-9876-385665c7215e-agLIoOCxUSDB7VHI1HznS4CmabqosGxPMOhSUg6Lq22yhJrV82gZTo5sBzMMrm7hpgzVnxud1hwhtWf1UO1rhXuFI7ELND9ftaY/Senior-Estimator.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-name">Jean Abello Howard</p>
+            <p class="card-role">Lead Estimator & PM · 13+ yrs</p>
+          </div>
+          <div class="score-block">
+            <div class="score-item"><div class="score-num">$10M+</div><div class="score-lbl">Bids Managed</div></div>
+          </div>
+        </div>
+        <p class="card-summary">Most experienced and complete estimator-to-PM professional in the pool. Currently Lead Estimator and Project Manager at EMENCO CORP, working remotely for the US market. Has managed $10M+ in public and private sector bids including Miami International Airport's South Terminal. Leads the full estimation lifecycle including complete bid package preparation. Has permitting experience for COA approvals in Florida historic districts where signage requirements are strictest. Trilingual: English C1/C2, Spanish, French.</p>
+        <div class="meta-row">
+          <div class="meta-cell"><div class="meta-cell-label">Current</div><div class="meta-cell-value">$1,700 / mo</div></div>
+          <div class="meta-cell"><div class="meta-cell-label">Target</div><div class="meta-cell-value target">$2,950 / mo</div></div>
+        </div>
+        <div class="tools-list"><span class="tool-tag">AutoCAD</span><span class="tool-tag">Revit</span><span class="tool-tag">Archicad</span><span class="tool-tag">PlanHub</span><span class="tool-tag">JOBTread</span><span class="tool-tag">Power BI</span><span class="tool-tag">Excel (Advanced)</span></div>
+        <p class="rampup"><strong>Ramp-up needed:</strong> Signage-specific materials and fabrication, CoreBridge, PlanSwift/Bluebeam (currently uses PlanHub and JOBTread).</p>
+        <div class="card-links">
+          <a class="link-btn link-video" href="https://pub-320f624a298145c09bbf1003b5cf0a27.r2.dev/uploads/92245b7a-3523-4cfc-9112-955e19496ae4" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video Intro</a>
+          <a class="link-btn link-resume" href="https://prod-fillout-oregon-s3.s3.us-west-2.amazonaws.com/orgid-351357/flowpublicid-iDCJW6xLJ7us/0de0872a-adce-4380-8b27-3a32777c3dce-8OjTY3OyHMWxI45KL7KBlwqjd5EvpTXoYS8fxogA9vOA3EC2soLqI6FdPX1y7Qjvgy4LQiSnFl8HtszPS7R7BEGm3TADIsURUhj/CV_JEAN_ABELLO_ESTIMATOR_V1-03-24-2026.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Resume</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary-section">
+    <h2 class="summary-title">At a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Candidate</th><th>Country</th><th>Yrs</th><th>Tools Match</th><th>Adjacent Experience</th><th>Budget Fit</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Geordy Soto</td><td>Nicaragua</td><td>5+</td><td>PlanSwift, Bluebeam, Stack, ConstructConnect</td><td>Parking signage takeoff, sales support</td><td><span class="fit-yes">Yes</span></td></tr>
+          <tr><td>2</td><td>Divya De La Rosa</td><td>Mexico</td><td>10+</td><td>Bluebeam, ConstructConnect, Civil 3D</td><td>Signage layouts (Grupo Mexico), value engineering, team lead</td><td><span class="fit-maybe">Possibly over</span></td></tr>
+          <tr><td>3</td><td>Lucia Bohorquez</td><td>Colombia</td><td>10+</td><td>Bluebeam, Procore, Revit, Salesforce</td><td>Bid proposals for NYC company, CSI codes, scope review with sales</td><td><span class="fit-yes">Yes</span></td></tr>
+          <tr><td>4</td><td>Jean Abello Howard</td><td>Colombia</td><td>13+</td><td>PlanHub, JOBTread, Revit, AutoCAD, Power BI</td><td>$10M+ bid packages, airport projects, permitting, fiber optics</td><td><span class="fit-yes">Yes</span></td></tr>
+          <tr><td>5</td><td>Estefania Pena Luna</td><td>Mexico</td><td>5+</td><td>Bluebeam, PlanSwift, AutoCAD</td><td>Architectural cast stone and masonry, 150+ US projects</td><td><span class="fit-yes">Yes</span></td></tr>
+          <tr><td>6</td><td>Alheli Huerta</td><td>Mexico</td><td>5+</td><td>Bluebeam, Procore</td><td>$300K scope gap recovery, 8–12% cost savings, team lead of 15</td><td><span class="fit-yes">Yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <p class="closing-label">A note from the Talent Pipeline Team</p>
+    <p>We would appreciate your feedback on whether you are open to candidates with strong construction estimation backgrounds and adjacent experience, or if signage-specific experience is a non-negotiable requirement. This will help us adjust our sourcing strategy accordingly.</p>
+  </div>
+
+  <div class="footer">
+    <img class="footer-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjIxNCIgaGVpZ2h0PSI2OSIgdmlld0JveD0iMCAwIDIxNCA2OSIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yMy40MjA4IDU0LjEwNDlDOS43ODMzNSA1NC4xMDQ5IDAuNjY3MDM4IDQ3LjI4NjIgLTkuMjkxMThlLTA2IDM2Ljk4NEg5LjExNjNDOS45MzE1OCA0Mi42MTY5IDE1LjExOTcgNDYuMTc0NSAyMy40MjA4IDQ2LjE3NDVDMzAuMTY1MyA0Ni4xNzQ1IDMzLjcyMjkgNDMuNTgwNCAzMy43MjI5IDM5LjIwNzVDMzMuNzIyOSAzNS4xMzExIDMwLjUzNTkgMzMuNTAwNiAyNS40OTYgMzEuOTQ0MUwxNy4wNDY3IDI5LjQyNDJDMTAuOTY5MiAyNy41NzEzIDEuNDgyMzIgMjQuOTAzMSAxLjQ4MjMyIDE0Ljc0OTFDMS40ODIzMiA2LjIyNTc1IDguNTIzMzcgLTEuNjUxMmUtMDUgMjAuMDExNCAtMS42NTEyZS0wNUMzMi41MzcxIC0xLjY1MTJlLTA1IDQwLjU0MTYgNi43NDQ1NyA0MS4yMDg3IDE3LjcxMzhIMzIuMTY2NUMzMS43OTU5IDExLjg1ODYgMjcuNDk3MiA3LjkzMDQzIDE5LjcxNDkgNy45MzA0M0MxNC4wMDggNy45MzA0MyAxMC4zMDIyIDEwLjMwMjIgMTAuMzAyMiAxNC4zMDQ0QzEwLjMwMjIgMTguODI1NSAxNC44MjMzIDE5LjkzNzMgMTkuODYzMiAyMS41Njc4TDI3LjcxOTUgMjQuMDEzN0MzNS4wNTcgMjYuMzExMyA0Mi43NjUxIDI4Ljk3OTUgNDIuNzY1MSAzOC43NjI4QzQyLjc2NTEgNDguMTc1NiAzNS4yNzk0IDU0LjEwNDkgMjMuNDIwOCA1NC4xMDQ5Wk02MS42MTI3IDUzLjgwODRDNTIuNTcwNSA1My44MDg0IDQ2LjY0MTIgNDkuNDM1NiA0Ni43MTUzIDQyLjA5ODFDNDYuNzg5NCAzMi45MDc2IDU1LjkwNTcgMzAuOTgwNiA2My41Mzk3IDMwLjA5MTJDNjkuNDY5IDI5LjQyNDIgNzMuODQxOSAyOS4yMDE4IDczLjkxNiAyNi4wODg5QzczLjg0MTkgMjIuMjM0OSA3MC44NzcyIDE5LjcxNDkgNjUuODM3MyAxOS43MTQ5QzYwLjY0OTIgMTkuNzE0OSA1Ni45NDMzIDIyLjUzMTQgNTYuNDI0NSAyNi42MDc3SDQ3LjYwNDdDNDguNDIgMTguMzA2NyA1NS44MzE2IDEyLjUyNTYgNjUuOTg1NSAxMi41MjU2Qzc2LjU4NDIgMTIuNTI1NiA4Mi40Mzk0IDE4LjMwNjcgODIuNDM5NCAyNi42ODE5VjQ0LjQ2OThDODIuNDM5NCA0NS41ODE1IDgzLjAzMjMgNDYuMTc0NSA4NC4zNjY0IDQ2LjE3NDVIODYuNTE1OFY1Mi45OTMySDgyLjM2NTJDNzguMzYzIDUyLjk5MzIgNzUuOTE3MSA1MS4zNjI2IDc1LjI1MDEgNDguMzk4Qzc1LjEwMTggNDguMDI3NCA3NC45NTM2IDQ3LjUwODYgNzQuODc5NSA0Ny4wNjM5QzcyLjU4MTkgNTEuMjg4NSA2OC4yODMxIDUzLjgwODQgNjEuNjEyNyA1My44MDg0Wk02My4zOTE1IDQ2LjkxNTZDNjkuMzk0OSA0Ni45MTU2IDczLjkxNiA0My41MDYzIDczLjkxNiAzOC4yNDRWMzIuNzU5NEM3Mi40MzM3IDM1LjA1NyA2OC42NTM3IDM1LjU3NTggNjQuNTAzMiAzNi4wOTQ2QzU5LjYxMTUgMzYuNjg3NiA1NS41MzUxIDM3LjM1NDYgNTUuNTM1MSA0MS41MDUxQzU1LjUzNTEgNDQuOTE0NSA1OC4yNzc0IDQ2LjkxNTYgNjMuMzkxNSA0Ni45MTU2Wk0xMDkuMTExIDY5LjAwMjNDOTguMTQyMiA2OS4wMDIzIDkwLjU4MjMgNjMuNjY1OSA5MC41ODIzIDU1LjIxNjdIOTkuMzI4Qzk5LjMyOCA1OC45MjI1IDEwMy4yNTYgNjEuODg3MSAxMDkuMTExIDYxLjg4NzFDMTE2LjA3OCA2MS44ODcxIDExOS43MSA1Ny43MzY2IDExOS43MSA1MS44MDczVjQ2LjI0ODZDMTE3LjE5IDUwLjAyODUgMTEyLjgxNyA1Mi40MDAyIDEwNy4xODQgNTIuNDAwMkM5Ni42NTk4IDUyLjQwMDIgODkuMSA0NC4yNDc0IDg5LjEgMzIuNTM3MUM4OS4xIDIwLjc1MjYgOTYuNjU5OCAxMi41MjU2IDEwNy4xMSAxMi41MjU2QzExMy4yNjIgMTIuNTI1NiAxMTguMjI4IDE1LjQxNjIgMTIwLjY3NCAxOS43ODlMMTIxLjQxNSAxMy43MTE1SDEyOC4zODJWNTEuODA3M0MxMjguMzgyIDYyLjE4MzYgMTIxLjA0NCA2OS4wMDIzIDEwOS4xMTEgNjkuMDAyM1pNMTA4Ljg4OSA0NS4wNjI3QzExNS4yNjMgNDUuMDYyNyAxMTkuNzEgMzkuODc0NiAxMTkuNzEgMzIuNDYyOUMxMTkuNzEgMjUuMDUxMyAxMTUuMjYzIDE5LjkzNzMgMTA4Ljg4OSAxOS45MzczQzEwMi41MTUgMTkuOTM3MyA5OC4xNDIyIDI1LjA1MTMgOTguMTQyMiAzMi41MzcxQzk4LjE0MjIgMzkuOTQ4NyAxMDIuNTE1IDQ1LjA2MjcgMTA4Ljg4OSA0NS4wNjI3Wk0xNDkuMDY3IDUzLjgwODRDMTQwLjAyNSA1My44MDg0IDEzNC4wOTYgNDkuNDM1NiAxMzQuMTcgNDIuMDk4MUMxMzQuMjQ0IDMyLjkwNzYgMTQzLjM2IDMwLjk4MDYgMTUwLjk5NCAzMC4wOTEyQzE1Ni45MjMgMjkuNDI0MiAxNjEuMjk2IDI5LjIwMTggMTYxLjM3IDI2LjA4ODlDMTYxLjI5NiAyMi4yMzQ5IDE1OC4zMzIgMTkuNzE0OSAxNTMuMjkyIDE5LjcxNDlDMTQ4LjEwNCAxOS43MTQ5IDE0NC4zOTggMjIuNTMxNCAxNDMuODc5IDI2LjYwNzdIMTM1LjA1OUMxMzUuODc0IDE4LjMwNjcgMTQzLjI4NiAxMi41MjU2IDE1My40NCAxMi41MjU2QzE2NC4wMzkgMTIuNTI1NiAxNjkuODk0IDE4LjMwNjcgMTY5Ljg5NCAyNi42ODE5VjQ0LjQ2OThDMTY5Ljg5NCA0NS41ODE1IDE3MC40ODcgNDYuMTc0NSAxNzEuODIxIDQ2LjE3NDVIMTczLjk3VjUyLjk5MzJIMTY5LjgyQzE2NS44MTcgNTIuOTkzMiAxNjMuMzcxIDUxLjM2MjYgMTYyLjcwNCA0OC4zOThDMTYyLjU1NiA0OC4wMjc0IDE2Mi40MDggNDcuNTA4NiAxNjIuMzM0IDQ3LjA2MzlDMTYwLjAzNiA1MS4yODg1IDE1NS43MzggNTMuODA4NCAxNDkuMDY3IDUzLjgwODRaTTE1MC44NDYgNDYuOTE1NkMxNTYuODQ5IDQ2LjkxNTYgMTYxLjM3IDQzLjUwNjMgMTYxLjM3IDM4LjI0NFYzMi43NTk0QzE1OS44ODggMzUuMDU3IDE1Ni4xMDggMzUuNTc1OCAxNTEuOTU4IDM2LjA5NDZDMTQ3LjA2NiAzNi42ODc2IDE0Mi45OSAzNy4zNTQ2IDE0Mi45OSA0MS41MDUxQzE0Mi45OSA0NC45MTQ1IDE0NS43MzIgNDYuOTE1NiAxNTAuODQ2IDQ2LjkxNTZaTTE4Ny4zNzUgNTIuOTkzMkgxNzguNjNWMTMuNzExNUgxODUuNjcxTDE4Ni40MTIgMTkuNDkyNkMxODguODU4IDE1LjQxNjIgMTkzLjgyMyAxMi41MjU2IDE5OS42NzkgMTIuNTI1NkMyMDguMDU0IDEyLjUyNTYgMjEzLjUzOCAxOC4xNTg1IDIxMy41MzggMjYuOTc4M1Y1Mi45OTMySDIwNC43OTNWMjcuNDIzQzIwNC43OTMgMjMuMDUwMiAyMDEuOTAyIDIwLjE1OTYgMTk3LjAxIDIwLjE1OTZDMTkxLjMwNCAyMC4xNTk2IDE4Ny40NDkgMjQuMDg3OCAxODcuMzc1IDI5LjIwMThWNTIuOTkzMloiIGZpbGw9IiMwOTNBM0UiLz4KPC9zdmc+" alt="Sagan">
+    <span>Confidential · For review purposes only</span>
+  </div>
+
+</div>
+
+</body>
+</html>
